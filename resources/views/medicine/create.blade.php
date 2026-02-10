@@ -1,7 +1,7 @@
 @extends('layouts.layout')
 
-@section('content')
-    <form action="{{ route('obat.tambah_obat.formulir')}}" method="POST" class="card p-5">
+@section('content') 
+    <form action="{{ route('medicines.store')}}" method="POST" class="card p-5">
         {{-- 
             1. tag <form> attr action & method
                 method : 
@@ -47,7 +47,7 @@
                 </select>
             </div>
         </div>
-        <div class="mb-3 row">
+        <div class="mb-3 row"> 
             <label for="price" class="col-sm-2 col-form-label">Harga: </label>
             <div class="col-sm-10">
                 <input type="number" class="form-control" id="price" name="price" value="{{ old('price') }}">

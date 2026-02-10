@@ -20,6 +20,7 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'role',
         'password',
     ];
 
@@ -29,7 +30,7 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $hidden = [
-        'password',
+        // 'password',
         'remember_token',
     ];
 
@@ -45,4 +46,7 @@ class User extends Authenticatable
     // public function medicine() {
     //     return $this->hasOne(Medicine::class, 'medicine_id', 'user_id');
     // }
+    public function order() {
+        return $this->hasMany(Order::class, 'user_id', 'id');
+    }
 }
